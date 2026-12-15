@@ -1,5 +1,5 @@
 # Simple workflow for deploying static content to GitHub Pages
-name: Copy changelog to readme
+name: Deploy Fork Watch to GitHub Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -31,19 +31,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Copy file
+      - name: Prepare Pages site
         run: |
-          if [ -z docs ]; then
-            mkdir docs
-          fi
-          cp fork-watch.htm docs/index.html
+          mkdir -p .pages
+          cp fork-watch.htm .pages/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '.pages'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
